@@ -666,3 +666,21 @@ Supabase Pro about $35/month (next invoice 1 Jan 2027, spend cap on). Vercel Pro
 - Crons: confirm the 3 crons in vercel.json run after un-pausing.
 - Re-check the git integration (repo owner anhminh10a2hoa vs bcpina), Google Ads campaigns, GA4 and Search Console before spending again.
 - Smoke test: sign-up, portrait upload, checkout, webhook, report e-mail.
+
+
+### Final billing changes (23 Dec 2026, supersedes "Costs and billing notes" above)
+Vercel (team "Bruno's projects"):
+- Both projects paused on 23 Dec 2026 (authority-studio-launch and vectorfi). authoritystudio.app and myvectorfi.com return 503 DEPLOYMENT_PAUSED.
+- Git connections to the anhminh10a2hoa repos (anhminh10a2hoa/authority-studio-launch, anhminh10a2hoa/Vector-FI) were removed. Only the Vercel link was removed. No GitHub repo was touched.
+- Pro was cancelled to Hobby on 23 Dec 2026, effective immediately. Prorated refund $3.33. No renewal on 28 Dec 2026. Both projects, domains and env var names were kept.
+
+Supabase (org Vector Lab):
+- anhminh10a2hoa@gmail.com (Administrator) was removed from the Vector Lab organization on 23 Dec 2026. Reason: Free plan allows 2 active free projects per member across all organizations, and his other organizations' projects counted against it. His other organizations and projects were not touched. His user accounts inside the app databases were not touched. bcpina@gmail.com is now the only member and Owner.
+- Organization downgraded from Pro to Free on 23 Dec 2026, effective immediately. No add-ons were active on either project. The unused Pro time is refunded as account credit, and any unbilled usage is charged in one final invoice (no amount shown by the dashboard). No upcoming invoice is shown on the Free billing page.
+- VectorFI restarted once because of the compute downgrade. Both projects are ACTIVE_HEALTHY. Row counts unchanged after the restart: AI Portrait purchases 1, presence_reports 1, public.users 6, auth.users 6. VectorFI feedback 4, user_profiles 2.
+- The projects were NOT paused manually. Free projects pause by themselves after about a week of inactivity.
+- Supabase restore window after pausing: docs say 90 days or 1 year. Check the project page once paused.
+
+### Revival checklist additions
+- Connect Vercel to bcpina/authority-studio-launch and bcpina/VectorFI before resuming.
+- Rotate the Supabase keys and database password, and re-invite a developer if needed.
