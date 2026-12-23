@@ -593,3 +593,76 @@ Bruno logged into the 6 blocked services himself (Claude in Chrome, his authenti
 **Updated total known fixed monthly cost with ads off:** Supabase ~$35 + Gemini API ~$4 + Vercel (vectorfiapp) $20 + Resend/Cloudflare/Lovable/LemonSqueezy/GitHub/bcpina-Vercel $0 each = **~$59/month confirmed**, plus whatever Google Workspace turns out to cost (if it exists at all -- still unconfirmed) and whatever the domain registrar charges for authoritystudio.app + myvectorfi.com renewals (registrar not yet identified).
 
 **Cancel/reduce candidates:** still none found. Every paid service checked is either necessary live infrastructure (Supabase, Gemini API, Vercel Pro for the real product) or already on a $0 free tier. Minh's Vercel seat -- the one real "waste" risk flagged in the first pass -- is confirmed already removed.
+
+
+---
+
+## Hibernation (Dec 2026)
+
+Done 23 Dec 2026. Authority Studio and VectorFI were put into low-cost hibernation. Code, Supabase projects and Vercel projects are kept. Personal data was deleted after a backup. Bruno handles LemonSqueezy, the Gemini key and billing, the Vercel pause/downgrade and the Supabase downgrade himself.
+
+### What was deleted (AI Portrait Generator App, Supabase ref xqfrfbfukebhutrdxglv)
+- Storage bucket portrait-uploads emptied: 614 objects to 0
+- generated_images: 134 rows
+- generation_claims: 32 rows
+- generation_jobs: 43 rows
+- featured_applications: 2 rows
+- reengagement_emails: 50 rows
+- image_fetches: 3 rows
+- welcome_emails: 35 rows
+- presence_reports: 49 rows (1 kept, see below)
+- public.users: 115 to 6 (109 deleted)
+- auth.users: 83 to 6 (77 deleted)
+- Resend (team vectorfiapp): 36 contacts deleted (now 0), 3 segments deleted (Never tried, Presence viewers, Portrait completers)
+
+### What was kept
+- Both Supabase projects: AI Portrait Generator App (xqfrfbfukebhutrdxglv) and VectorFI (pfylwkwldztmrzzqkcvg). The VectorFI database was NOT touched (feedback 4, user_profiles 2, auth.users 0).
+- Both Vercel projects: authority-studio-launch and vectorfi (domains myvectorfi.com, www.myvectorfi.com)
+- 6 user accounts in public.users and auth.users: Bruno's two accounts, Minh's three accounts, and f55c8819 (owner of the kept purchase)
+- purchases: 1 row, with its payment fields
+- Storage buckets and their policies; schema, RLS and constraints unchanged
+- Resend domain authoritystudio.app (still verified)
+- Edge functions, Gemini keys, all code on GitHub
+
+Note: report 7213199b was kept, emptied, only to preserve the purchase record. The purchases table requires exactly one of job_id or report_id (constraint purchases_target_xor) and its foreign keys cascade, so deleting the report would have deleted the purchase. In that row input_data, report_output, error_detail and positioning_score were blanked. id, user_id, status, created_at and analyzed_at were kept. purchases also still holds client_ip and other payment fields, by Bruno's instruction.
+
+### Env var NAMES only (never values)
+Vercel, authority-studio-launch: REENGAGE_API_KEY, REENGAGE_CODE_COLD, REENGAGE_CODE_EXPIRY, REENGAGE_CODE_PRESENCE, REENGAGE_CODE_PORTRAIT, VITE_GUEST_FLOW, GUEST_FLOW, QUOTA_EXEMPT_EMAILS, SUPABASE_SERVICE_ROLE_KEY, VITE_SUPABASE_URL, VITE_SUPABASE_ANON_KEY, CRON_SECRET, FEATURED_NOTIFY_TO, RESEND_API_KEY, ADMIN_EMAILS, LS_VARIANT_BUNDLE, LS_VARIANT_PRESENCE, LS_VARIANT_PREMIUM, LS_VARIANT_STARTER, LS_VARIANT_PROFESSIONAL, LS_STORE_ID, LS_API_KEY, LS_WEBHOOK_SECRET, APP_WEBHOOK_SECRET, LINKEDIN_API_KEY, LINKEDIN_API_URL, LINKEDIN_API_KEY_HEADER, GEMINI_API_KEY, DEPLOYMENT_URL, VERCEL_PROJECT_PRODUCTION_URL, VERCEL_AUTOMATION_BYPASS_SECRET (read from the Vercel dashboard on 23 Dec 2026; some exist in both Production and Preview).
+
+Vercel, vectorfi: VITE_CORE_CHECKOUT_URL, VITE_SUPABASE_ANON_KEY, VITE_SUPABASE_URL, VITE_ENABLE_DEV_LICENSE_BYPASS, VITE_PRO_VARIANT_ID, VITE_CORE_VARIANT_ID, VITE_CORE_TO_PRO_LATE_CHECKOUT_URL, VITE_CORE_TO_PRO_CHECKOUT_URL, VITE_PRO_CHECKOUT_URL.
+
+Supabase edge function secrets (VectorFI functions): HMAC_SECRET, PRO_VARIANT_ID, CORE_VARIANT_ID, ADMIN_PASSWORD, LEMONSQUEEZY_WEBHOOK_SECRET, GA4_API_SECRET, GA4_MEASUREMENT_ID, SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY.
+
+### Backup and structure files
+Location on Bruno's Mac: ~/Downloads/AS-portraits-backup/ (outside any code project; not in git).
+- README.md
+- portraits/: 43 files in 10 job folders (16 May to 28 Sep 2026), checked against the database by count and bytes
+- presence_reports.json and presence_reports.csv: 18 rows (bcpina only)
+- purchases.csv: 1 row, including the original report_id 7213199b-9b7a-4305-a014-7b3c29ae5882
+- structure/ai-portrait-structure.json and .md, structure/vectorfi-structure.json and .md: tables, columns, constraints, indexes, RLS policies (including storage), public functions, triggers, enums, buckets, extensions, grants. No row data.
+- structure/edge-functions/: ai-portrait/swift-service, and vectorfi/validate-license, submit-feedback, admin-feedback, sync-profile, lemonsqueezy-webhook
+
+Not captured: secret values, Supabase-managed schemas, vault contents, other bucket files. Job 11f05aff (27 May) had 4 DB rows but its image files were already missing from storage.
+
+### Vercel vs GitHub check (read-only, 23 Dec 2026)
+- authority-studio-launch: live production is commit 43a809db (14 Sep 2026 17:56 UTC, "fix(pricing): the crawler HTML had its own copy of the old prices"). GitHub bcpina/authority-studio-launch main HEAD is also 43a809db. Identical. Nothing live is missing from GitHub.
+- vectorfi: live production is commit dfc7af99 (17 Sep 2026 10:59 UTC, "fix(legal): refund policy said 7 days while everything else promised 30"). GitHub bcpina/VectorFI main HEAD is also dfc7af99. Identical. The 5 live VectorFI edge functions also match the repo source.
+- Caveat: Vercel's deployment metadata names the repos under the GitHub account anhminh10a2hoa (Minh), not bcpina. The comparison was made against the bcpina repos, which carry the same commit SHAs. The anhminh10a2hoa repos were not directly readable, so confirm in Vercel (project Git settings) which repo is connected before reviving.
+- Not compared: the AI Portrait edge function swift-service (only a "Hello name" template).
+
+### Not checked in this pass
+LinkdAPI (renidly.com) and Cloudflare (login needed). Check them for any ongoing cost.
+
+### Costs and billing notes (at hibernation time)
+Supabase Pro about $35/month (next invoice 1 Jan 2027, spend cap on). Vercel Pro (next billing 28 Dec 2026). Resend on the Free plan. Gemini API showed no traffic in the last 30 days (3 Google API keys, all restricted to the Gemini API only). Crons in authority-studio-launch vercel.json: weekly-report (Mon 07:00), sweep-stuck-jobs (06:30 daily), sweep-anonymous-users (04:00 daily).
+
+### Revival checklist
+- Supabase: undo the downgrade or un-pause both projects. The schema is still in place. If a project ever has to be rebuilt, use structure/*.json and *.md plus migrations 001-026 in the authority-studio-launch repo.
+- Vercel: un-pause and upgrade if needed, then redeploy main (GitHub main equals live, see check above).
+- Re-check the env var NAMES above in Vercel and the Supabase edge function secrets. Rotate any key you no longer trust.
+- Restore LemonSqueezy webhooks and variant IDs (LS_* variables). Verify the webhook points to the right Supabase project.
+- Gemini: check the 3 API keys and billing. Test one generation end to end.
+- Resend: the domain authoritystudio.app is still verified. Contacts and segments were deleted, so re-create audiences only from users who opted in.
+- Crons: confirm the 3 crons in vercel.json run after un-pausing.
+- Re-check the git integration (repo owner anhminh10a2hoa vs bcpina), Google Ads campaigns, GA4 and Search Console before spending again.
+- Smoke test: sign-up, portrait upload, checkout, webhook, report e-mail.
